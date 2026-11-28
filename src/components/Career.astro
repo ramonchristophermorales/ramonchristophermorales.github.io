@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { experience, skills, certifications, education } from '../data/profile';
+import { experience, skills, certifications, education, affiliations } from '../data/profile';
 import { points, slug } from '../data/game';
 ---
 
@@ -32,7 +32,11 @@ import { points, slug } from '../data/game';
                   </span>
                 </summary>
                 <div class="body">
-                  <p>{job.description}</p>
+                  <ul class="points">
+                    {job.highlights.map((h) => (
+                      <li>{h}</li>
+                    ))}
+                  </ul>
                   <p class="place">
                     <Icon name="pin" size={14} /> {job.place}
                   </p>
@@ -77,6 +81,11 @@ import { points, slug } from '../data/game';
             {education.map((e) => (
               <li class="cert">
                 <Icon name="cap" size={14} /> {e.degree}, {e.school}
+              </li>
+            ))}
+            {affiliations.map((a) => (
+              <li class="cert">
+                <Icon name="check" size={14} /> {a}
               </li>
             ))}
           </ul>
@@ -156,6 +165,16 @@ import { points, slug } from '../data/game';
     padding: 0 18px 18px 76px;
     color: var(--fg-muted);
     font-size: 0.9375rem;
+  }
+  .points {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 18px;
+    list-style: square;
+  }
+  .points li::marker {
+    color: var(--accent);
   }
   .place {
     display: flex;

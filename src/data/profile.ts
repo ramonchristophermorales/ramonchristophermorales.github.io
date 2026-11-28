@@ -65,7 +65,7 @@ export const projects: Project[] = [
     date: 'Oct 2024 — Oct 2026',
     url: 'https://pim.r-go-tools.nl/',
     technologies: ['Laravel', 'Vue.js', 'SOAP API', 'XML / Excel exports'],
-    images: [pim1, pim2, pim4, pim3],
+    images: [pim1, pim2, pim3, pim4],
     summary:
       'A Product Information Management portal for R-Go Tools that gives partners self-service access to high-resolution product imagery, certificates, brochures and complete product specifications in XML and Excel formats.',
     role:
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     category: 'Web App',
     date: 'Sep 2020 — Mar 2022',
     url: 'https://www.brookz.nl/kennisbank',
-    technologies: ['Python', 'BEM', 'CSS', 'JavaScript'],
+    technologies: ['JavaScript', 'CSS', 'BEM', 'Responsive design'],
     images: [bk1],
     summary:
       'The knowledge centre of the Brookz platform: a rich content library supporting entrepreneurs, investors and advisors through buying, selling, valuing and financing businesses in the Dutch SME market.',
@@ -153,7 +153,7 @@ export const projects: Project[] = [
     slug: 'earlybird',
     name: 'Earlybird',
     category: 'Web App',
-    date: 'Oct 2015 — Jan 2016',
+    date: '2015 · Koodi Systems',
     url: 'https://www.earlybird.dk/',
     technologies: ['Laravel', 'Drupal', 'JavaScript', 'Responsive design'],
     images: [eb1],
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     slug: 'insightout',
     name: 'InsightOut',
     category: 'MVP',
-    date: 'Jun 2015 — Nov 2015',
+    date: '2015 · Koodi Systems',
     technologies: ['Laravel', 'CouchDB', 'IoT', 'NoSQL'],
     images: [io1],
     summary:

@@ -75,7 +75,8 @@ document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
   const total = track.children.length;
   if (total < 2) return;
 
-  const index = () => Math.round(track.scrollLeft / track.clientWidth);
+  // A closed dialog has zero width, so 0 / 0 would give NaN.
+  const index = () => (track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0);
   const go = (i: number) => track.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * track.clientWidth, behavior: 'smooth' });
   const update = () => {
     const i = index();
@@ -86,6 +87,7 @@ document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
   prev?.addEventListener('click', () => go(index() - 1));
   next?.addEventListener('click', () => go(index() + 1));
   track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  new ResizeObserver(update).observe(track);
   gallery.closest('dialog')?.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') go(index() + 1);
     if (e.key === 'ArrowLeft') go(index() - 1);

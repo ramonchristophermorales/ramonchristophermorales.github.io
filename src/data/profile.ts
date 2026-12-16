@@ -261,9 +261,9 @@ export const skills = [
   { title: 'Languages', items: ['PHP', 'TypeScript', 'JavaScript', 'SQL', 'HTML5', 'CSS3', 'SASS', 'LESS'] },
   {
     title: 'Frameworks & Platforms',
-    items: ['Laravel', 'Vue.js', 'React', 'Next.js', 'Node.js', 'WordPress', 'WooCommerce', 'CodeIgniter', 'Electron', 'jQuery'],
+    items: ['Laravel', 'Next.js', 'React.js', 'Vue.js', 'Node.js', 'WordPress', 'WooCommerce', 'CodeIgniter', 'Electron', 'jQuery'],
   },
-  { title: 'Databases & ORMs', items: ['MySQL', 'PostgreSQL', 'Supabase', 'Prisma', 'Drizzle ORM', 'SQLite', 'MongoDB', 'Redis', 'CouchDB'] },
+  { title: 'Databases & ORMs', items: ['PostgreSQL', 'Supabase', 'MySQL', 'SQLite', 'MongoDB', 'Redis', 'CouchDB', 'Prisma', 'Drizzle ORM'] },
   {
     title: 'Integrations',
     items: ['REST APIs', 'SOAP APIs', 'WebSockets', 'Warehouse (WMS) APIs', 'PDF generation', 'XML & Excel exports'],
@@ -286,6 +286,7 @@ export const certifications = [
   'Certified Scrum Product Owner® (CSPO®), Scrum Alliance',
   'Professional Civil Service Eligibility, Civil Service Commission Philippines',
   'Leadership Training',
+  'RIOT IQ Online Assessment: IQ 122 (±4.9), November 2026',
 ];
 
 export const affiliations = ['Scrum Alliance, member since 2018', 'Pampanga Developers, member since 2014'];

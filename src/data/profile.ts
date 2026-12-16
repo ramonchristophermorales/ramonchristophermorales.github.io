@@ -272,7 +272,7 @@ export const skills = [
     title: 'Engineering practices',
     items: ['OOP', 'SOLID', 'MVC', 'TDD', 'BDD', 'CI/CD', 'Code review', 'QA testing', 'Responsive design', 'BEM', 'SEO'],
   },
-  { title: 'DevOps & Tools', items: ['Git', 'DigitalOcean', 'Ubuntu Linux', 'Jira', 'ClickUp'] },
+  { title: 'DevOps & Tools', items: ['Git', 'Docker', 'DigitalOcean', 'Ubuntu Linux', 'Jira', 'ClickUp'] },
   {
     title: 'Leadership & Delivery',
     items: ['Scrum Master', 'Product Owner', 'Agile', 'Extreme Programming', 'Team management', 'Project management', 'Technical interviewing'],

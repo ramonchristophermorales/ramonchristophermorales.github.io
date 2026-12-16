@@ -261,9 +261,9 @@ export const skills = [
   { title: 'Languages', items: ['PHP', 'TypeScript', 'JavaScript', 'SQL', 'HTML5', 'CSS3', 'SASS', 'LESS'] },
   {
     title: 'Frameworks & Platforms',
-    items: ['Laravel', 'Vue.js', 'React', 'Node.js', 'WordPress', 'WooCommerce', 'CodeIgniter', 'Electron', 'jQuery'],
+    items: ['Laravel', 'Vue.js', 'React', 'Next.js', 'Node.js', 'WordPress', 'WooCommerce', 'CodeIgniter', 'Electron', 'jQuery'],
   },
-  { title: 'Databases', items: ['MySQL', 'PostgreSQL', 'SQLite', 'MongoDB', 'Redis', 'CouchDB'] },
+  { title: 'Databases & ORMs', items: ['MySQL', 'PostgreSQL', 'Supabase', 'Prisma', 'Drizzle ORM', 'SQLite', 'MongoDB', 'Redis', 'CouchDB'] },
   {
     title: 'Integrations',
     items: ['REST APIs', 'SOAP APIs', 'WebSockets', 'Warehouse (WMS) APIs', 'PDF generation', 'XML & Excel exports'],
@@ -277,8 +277,8 @@ export const skills = [
     title: 'Leadership & Delivery',
     items: ['Scrum Master', 'Product Owner', 'Agile', 'Extreme Programming', 'Team management', 'Project management', 'Technical interviewing'],
   },
-  { title: 'Learning now: AI automation', items: ['LLM APIs (Claude, OpenAI)', 'Prompt engineering', 'AI agents & tool use', 'Workflow automation'] },
-  { title: 'Personal projects', items: ['Next.js', 'Astro'] },
+  { title: 'Learning now: AI automation', items: ['LLM APIs (Claude)', 'Prompt engineering', 'AI agents & tool use', 'Workflow automation'] },
+  { title: 'Personal projects', items: ['Astro'] },
 ];
 
 export const certifications = [

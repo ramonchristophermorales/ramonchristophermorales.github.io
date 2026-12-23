@@ -1,5 +1,6 @@
 ---
-const holes = Array.from({ length: 12 });
+// 4 rows: 6 columns on wide screens (24 holes), 3 on smaller ones (the first 12).
+const holes = Array.from({ length: 24 });
 ---
 
 <section class="section" id="bughunt" data-level="bughunt" aria-labelledby="bughunt-title">
@@ -96,7 +97,8 @@ const holes = Array.from({ length: 12 });
       if (!running) return;
       // 0 → 1 over the round: bugs come faster and leave sooner.
       const p = Math.min(1, (performance.now() - t0) / ROUND);
-      const free = holes.filter((h) => !h.firstElementChild);
+      // Skip holes hidden on smaller screens.
+      const free = holes.filter((h) => !h.firstElementChild && h.offsetParent !== null);
       if (free.length) {
         const hole = free[Math.floor(Math.random() * free.length)];
         const r = Math.random();
@@ -238,14 +240,20 @@ const holes = Array.from({ length: 12 });
   }
   .holes {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(8px, 2vw, 16px);
     outline: none;
   }
-  /* Full width: two rows of six, so the arena doesn't get too tall. */
+  /* Four rows on every screen: 3 × 4 below 900px, 6 × 4 above. */
+  .hole:nth-child(n + 13) {
+    display: none;
+  }
   @media (min-width: 900px) {
     .holes {
       grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .hole:nth-child(n + 13) {
+      display: grid;
     }
   }
   .hole {
@@ -399,9 +407,6 @@ const holes = Array.from({ length: 12 });
   }
 
   @media (max-width: 560px) {
-    .holes {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
     .hole {
       aspect-ratio: 1;
     }

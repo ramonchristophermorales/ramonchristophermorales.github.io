@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Sprite from './Sprite.astro';
-import { experience, skills, coreSkills, certifications, education, affiliations } from '../data/profile';
+import { experience, skills, coreSkills, certifications, education } from '../data/profile';
 import { points, slug } from '../data/game';
 
 const otherSkills = skills
@@ -59,6 +59,11 @@ const otherCount = otherSkills.reduce((n, g) => n + g.items.length, 0);
           ))
         }
       </ol>
+
+      <script is:inline>
+        // On a phone, start with every job closed so the whole list fits.
+        if (matchMedia('(max-width: 640px)').matches) document.querySelector('.stage[open]').open = false;
+      </script>
 
       <div class="side">
         <div class="bag panel">
@@ -126,14 +131,6 @@ const otherCount = otherSkills.reduce((n, g) => n + g.items.length, 0);
                 </li>
               ))
             }
-            {
-              affiliations.map((a) => (
-                <li>
-                  <Icon name="check" size={24} />
-                  <span>{a}</span>
-                </li>
-              ))
-            }
           </ul>
         </div>
       </div>
@@ -143,7 +140,7 @@ const otherCount = otherSkills.reduce((n, g) => n + g.items.length, 0);
 
 <style>
   .zone {
-    --above: var(--cave);
+    --above: var(--soil);
     --ground: var(--stone);
     --tile: var(--art-stone);
   }
@@ -286,6 +283,17 @@ const otherCount = otherSkills.reduce((n, g) => n + g.items.length, 0);
     color: var(--gold-deep);
   }
 
+  @media (max-width: 640px) {
+    .stages {
+      gap: 16px;
+    }
+    .stage summary {
+      padding: 14px 18px;
+    }
+    .bag {
+      padding: 18px;
+    }
+  }
   @media (max-width: 900px) {
     .cols {
       grid-template-columns: minmax(0, 1fr);

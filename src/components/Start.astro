@@ -6,9 +6,10 @@ import { points } from '../data/game';
 
 const sheet = [
   { label: 'Experience', value: `${profile.stats[0].value} years` },
-  { label: 'Team lead', value: '3+ years, Scrum-trained' },
+  { label: 'Led teams', value: '3+ years, as Team Lead, Scrum Master and Lead Developer' },
   { label: 'Clients in', value: 'Netherlands, Australia, US, Asia' },
-  { label: 'Based in', value: profile.location },
+  { label: 'Quality', value: 'Release months with zero reported bugs, per Blackhawk Network' },
+  { label: 'Based in', value: `${profile.location} (${profile.timezone})` },
 ];
 ---
 
@@ -175,7 +176,7 @@ const sheet = [
     line-height: 1.15;
   }
   .lede {
-    max-width: 80ch;
+    max-width: 62ch;
   }
   .menu {
     display: grid;
@@ -354,6 +355,11 @@ const sheet = [
       }
     }
   }
+  @media (max-width: 640px) {
+    .land {
+      height: 180px;
+    }
+  }
   @media (max-width: 420px) {
     .sheet {
       padding: 20px 16px;
@@ -372,8 +378,7 @@ const sheet = [
       left: 236px;
     }
     dl div {
-      grid-template-columns: 1fr;
-      gap: 0;
+      grid-template-columns: 88px minmax(0, 1fr);
     }
   }
 </style>

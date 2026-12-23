@@ -127,6 +127,10 @@ function render() {
     requestAnimationFrame(step);
   }
 
+  // The header shows the visitor's score only once they have done something themselves.
+  const played = bugBest > 0 || [...earned].some((k) => !k.startsWith('level:'));
+  document.documentElement.classList.toggle('is-playing', played);
+
   const rank = ranks.filter((r) => target >= r.min).at(-1)!.name;
   document.querySelectorAll<HTMLElement>('[data-rank]').forEach((e) => (e.textContent = rank));
   document

@@ -52,11 +52,11 @@ const year = new Date().getFullYear();
           <dd data-score>000000</dd>
         </div>
         <div>
-          <dt>Rank</dt>
+          <dt>Your rank</dt>
           <dd data-rank>Recruit</dd>
         </div>
         <div>
-          <dt>Achievements</dt>
+          <dt>Your achievements</dt>
           <dd><button type="button" class="ach-link" data-open="achievements"><span data-ach-count>0/{achievements.length}</span></button></dd>
         </div>
       </dl>
@@ -73,7 +73,7 @@ const year = new Date().getFullYear();
 
 <style>
   .zone {
-    --above: var(--tavern);
+    --above: var(--cave);
     --ground: var(--vault);
     --tile: var(--art-stone);
   }
@@ -94,7 +94,7 @@ const year = new Date().getFullYear();
     color: var(--gold);
   }
   .copy > p {
-    max-width: 72ch;
+    max-width: 56ch;
     font-size: 1.1875rem;
   }
   .actions {

@@ -14,7 +14,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
       <Sprite name="scroll" scale={5} />
       <div>
         <h2 id="quests-title">Projects</h2>
-        <p>Nine client products I built or maintained, and what I did on each. Open one for screenshots and the stack.</p>
+        <p>Nine client products I built or maintained, and what changed. Open one for screenshots and the stack.</p>
       </div>
     </div>
 
@@ -29,7 +29,8 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
               <div class="meta">
                 <h3>{p.name}</h3>
                 <p class="date">{p.date}</p>
-                <p>{p.role}</p>
+                {p.result && <p class="result">{p.result}</p>}
+                <p class="did">{p.role}</p>
                 <span class="xp">
                   <span class="todo">+{points.quest}</span>
                   <span class="done"><Icon name="check" /> Opened</span>
@@ -93,6 +94,12 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
           <div class="prose">
             <h4>What I did</h4>
             <p>{p.role}</p>
+            {p.result && (
+              <>
+                <h4>What changed</h4>
+                <p>{p.result}</p>
+              </>
+            )}
             <h4>The product</h4>
             <p>{p.summary}</p>
           </div>
@@ -113,7 +120,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
             )}
             {p.url && (
               <a href={p.url} class="btn btn-primary visit" target="_blank" rel="noopener">
-                Visit {host(p.url)} <Icon name="arrow-up-right" />
+                {p.urlLabel ?? `Visit ${host(p.url)}`} <Icon name="arrow-up-right" />
               </a>
             )}
           </aside>
@@ -176,6 +183,9 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
   }
   .meta p {
     line-height: 1.5;
+  }
+  .result {
+    font-weight: 700;
   }
   .date {
     color: var(--fg-muted);
@@ -259,7 +269,37 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+  /* Phones: one compact row per project; the rest is in the dialog. */
   @media (max-width: 640px) {
+    .grid {
+      gap: 20px;
+    }
+    .card {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      align-items: start;
+      gap: 4px;
+    }
+    .thumb {
+      aspect-ratio: 1;
+    }
+    .meta {
+      gap: 4px;
+      padding: 0 4px 0 10px;
+    }
+    .meta h3 {
+      font-size: 1.625rem;
+    }
+    .meta p {
+      line-height: 1.4;
+    }
+    .meta .result {
+      font-weight: 400;
+    }
+    .meta .xp,
+    .meta .result + .did {
+      display: none;
+    }
     .grid,
     .modal-body {
       grid-template-columns: minmax(0, 1fr);

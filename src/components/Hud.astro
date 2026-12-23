@@ -6,20 +6,19 @@ import { achievements } from '../data/game';
 // `level` is the saved-score key, so it stays the same when a section is renamed.
 const levels = [
   { id: 'projects', level: 'quests', label: 'Projects' },
-  { id: 'bughunt', level: 'bughunt', label: 'Bug Hunt' },
   { id: 'experience', level: 'career', label: 'Experience' },
   { id: 'reviews', level: 'reviews', label: 'Reviews' },
+  { id: 'bughunt', level: 'bughunt', label: 'Bug Hunt' },
   { id: 'contact', level: 'boss', label: 'Hire me' },
 ];
 ---
 
 <header class="hud">
   <div class="container inner">
-    <a href="#top" class="brand" aria-label="Back to top"><Sprite name="hero" scale={2} /></a>
+    <a href="#top" class="brand" aria-label="Back to top"><span class="face"><Sprite name="hero" scale={2} /></span> Ramon Morales</a>
 
     <div class="board">
-      <p class="stat"><span>Score</span> <b data-score aria-live="off">000000</b></p>
-      <p class="stat rank"><span>Rank</span> <b data-rank>Recruit</b></p>
+      <p class="stat"><span>Your score</span> <b data-score aria-live="off">000000</b></p>
     </div>
 
     <nav aria-label="Sections" class="levels">
@@ -37,6 +36,7 @@ const levels = [
     </nav>
 
     <div class="actions">
+      <a href="#contact" class="hire">Hire me</a>
       <button class="trophies" type="button" data-open="achievements" aria-haspopup="dialog" aria-label="Achievements">
         <Icon name="award" size={24} />
         <span data-ach-count>0/{achievements.length}</span>
@@ -100,6 +100,13 @@ const levels = [
     height: 60px;
   }
   .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    white-space: nowrap;
+  }
+  .face {
     display: grid;
     place-items: end center;
     width: 44px;
@@ -108,8 +115,21 @@ const levels = [
     overflow: hidden;
   }
   .board {
-    display: flex;
+    display: none;
     gap: 24px;
+  }
+  :global(.is-playing) .board {
+    display: flex;
+  }
+  .hire {
+    display: none;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 14px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 1.375rem;
+    white-space: nowrap;
   }
   .stat {
     display: flex;
@@ -133,6 +153,7 @@ const levels = [
     display: flex;
   }
   .levels a {
+    white-space: nowrap;
     display: flex;
     align-items: center;
     min-height: 44px;
@@ -249,6 +270,9 @@ const levels = [
   }
 
   @media (max-width: 1060px) {
+    .hire {
+      display: flex;
+    }
     .levels {
       display: none;
     }
@@ -256,11 +280,23 @@ const levels = [
       margin-left: auto;
     }
   }
-  @media (max-width: 560px) {
+  @media (max-width: 760px) {
     .inner {
       gap: 12px;
     }
-    .rank {
+    :global(.is-playing) .board {
+      display: none;
+    }
+    .actions {
+      gap: 0;
+    }
+  }
+  @media (max-width: 420px) {
+    .brand {
+      font-size: 1.25rem;
+      gap: 8px;
+    }
+    .theme {
       display: none;
     }
   }

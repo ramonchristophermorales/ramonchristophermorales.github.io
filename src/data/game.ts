@@ -22,13 +22,13 @@ export const achievements = [
   { id: 'hire', name: 'Final boss', desc: 'Get in touch' },
 ] as const;
 
-// Lowest score for each rank, in ascending order.
+// The visitor's rank: lowest score for each, in ascending order. Not job titles, so nobody reads them as Ramon's level.
 export const ranks = [
   { min: 0, name: 'Recruit' },
-  { min: 400, name: 'Junior' },
-  { min: 1200, name: 'Mid-level' },
-  { min: 2000, name: 'Senior' },
-  { min: 2800, name: 'Lead' },
+  { min: 400, name: 'Scout' },
+  { min: 1200, name: 'Explorer' },
+  { min: 2000, name: 'Adventurer' },
+  { min: 2800, name: 'Champion' },
   { min: 3600, name: 'Legend' },
 ] as const;
 

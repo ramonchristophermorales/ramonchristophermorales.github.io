@@ -1,6 +1,5 @@
 @import '@fontsource/jersey-10/latin-400.css';
-@import '@fontsource/dotgothic16/latin-400.css';
-@import '@fontsource/dotgothic16/latin-ext-400.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
 
 /*
  * The page is one side-on game world. You start outdoors and scroll down through
@@ -42,11 +41,11 @@
   --on-zone-muted: #e3d0bd;
 
   --font-display: 'Jersey 10', ui-monospace, Consolas, monospace;
-  --font-body: 'DotGothic16', ui-monospace, Consolas, monospace;
+  --font-body: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
 
   --container: 1160px;
   --gutter: clamp(20px, 4vw, 32px);
-  --section: clamp(80px, 10vw, 128px);
+  --section: clamp(48px, 10vw, 128px);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -134,8 +133,7 @@ h4,
 p {
   margin: 0;
 }
-b,
-strong {
+b {
   font-weight: 400;
 }
 h1,
@@ -277,12 +275,27 @@ button {
     line-height: 0.9;
 }
 .section-head p {
-  max-width: 84ch;
+  max-width: 64ch;
   color: var(--on-zone-muted);
 }
 @media (max-width: 560px) {
+  body {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .section-head > svg {
+    width: 48px;
+    height: auto;
+  }
   .section-head {
-    grid-template-columns: 1fr;
+    gap: 8px 16px;
+    margin-bottom: 24px;
+  }
+  .section-head > div {
+    display: contents;
+  }
+  .section-head p {
+    grid-column: 1 / -1;
   }
 }
 

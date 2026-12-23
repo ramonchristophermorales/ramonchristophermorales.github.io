@@ -42,10 +42,40 @@ src/
 
 Hostinger has no Node, so `.github/workflows/hostinger.yml` builds the site on every push to `main` and commits the output (plus `deploy/hostinger/.htaccess`) to the **`hostinger`** branch. The branch contains only the finished website.
 
-The subdomain's web folder is a checkout of that branch. To update the live site, run this over SSH in that folder:
+The subdomain's web folder is a checkout of that branch. After each build, the workflow's `deploy` job connects to Hostinger over SSH and runs [`deploy/hostinger/pull.sh`](deploy/hostinger/pull.sh) in that folder. The script fetches the branch and resets the folder to it, or clones it if the folder is empty. Nothing has to be installed on the server.
+
+**One-time setup**
+
+1. In hPanel, go to **Advanced → SSH Access** and enable SSH. Note the IP, port (usually `65002`) and username.
+2. On your computer, make a key just for deploys, with no passphrase:
+
+   ```bash
+   ssh-keygen -t ed25519 -f hostinger_deploy -N "" -C "github-actions deploy"
+   ```
+
+   Add the contents of `hostinger_deploy.pub` under **SSH Access → SSH keys** in hPanel.
+3. In this repo, go to **Settings → Secrets and variables → Actions** and add:
+
+   | Secret | Value |
+   | --- | --- |
+   | `HOSTINGER_SSH_HOST` | the SSH IP |
+   | `HOSTINGER_SSH_PORT` | the SSH port (defaults to `65002` if left out) |
+   | `HOSTINGER_SSH_USER` | the SSH username, like `u123456789` |
+   | `HOSTINGER_SSH_KEY` | the whole contents of the private key file `hostinger_deploy` |
+   | `HOSTINGER_SITE_DIR` | the subdomain's folder, for example `domains/moralesprojects.com/public_html/ramon` (relative to your home folder) |
+   | `HOSTINGER_SSH_KNOWN_HOSTS` | optional: the output of `ssh-keyscan -p 65002 <ip>`, to pin the server's key |
+
+4. Make sure that folder is either empty or already a checkout of the `hostinger` branch. The script stops rather than overwrite a folder with other files in it.
+5. Run the workflow once from the **Actions** tab (**Build hostinger branch → Run workflow**) and check the `deploy` job's log ends with `Live at <commit>`.
+
+Until the secrets are set, the `deploy` job is skipped with a notice and you can pull by hand. To do that over SSH:
 
 ```bash
-git pull
+# from your computer, in this repo
+ssh -p 65002 u123456789@<ip> 'bash -s' -- domains/moralesprojects.com/public_html/ramon < deploy/hostinger/pull.sh
+
+# or on the server itself
+cd domains/moralesprojects.com/public_html/ramon && git pull
 ```
 
 **Custom domain:** add it under Settings → Pages. In the workflow, set `SITE_URL` to your domain and `BASE_PATH` to `/`.

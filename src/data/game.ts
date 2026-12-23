@@ -24,7 +24,7 @@ export const achievements = [
 
 // Lowest score for each rank, in ascending order.
 export const ranks = [
-  { min: 0, name: 'Intern' },
+  { min: 0, name: 'Recruit' },
   { min: 400, name: 'Junior' },
   { min: 1200, name: 'Mid-level' },
   { min: 2000, name: 'Senior' },

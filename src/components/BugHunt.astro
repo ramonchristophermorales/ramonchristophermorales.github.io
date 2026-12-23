@@ -185,7 +185,6 @@ const holes = Array.from({ length: 12 });
 <style>
   /* The arena is always a dark "screen", in both themes. */
   .arena {
-    max-width: 880px;
     position: relative;
     padding: clamp(14px, 3vw, 24px);
     border-radius: 20px;
@@ -242,6 +241,12 @@ const holes = Array.from({ length: 12 });
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(8px, 2vw, 16px);
     outline: none;
+  }
+  /* Full width: two rows of six, so the arena doesn't get too tall. */
+  @media (min-width: 900px) {
+    .holes {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
   }
   .hole {
     position: relative;

@@ -279,6 +279,7 @@ export const certifications: { name: string; url?: string }[] = [
   { name: 'Certified ScrumMaster® (CSM®), Scrum Alliance, held 2018 — 2021' },
   { name: 'Certified Scrum Product Owner® (CSPO®), Scrum Alliance, held 2019 — 2021' },
   { name: 'Professional Civil Service Eligibility, Civil Service Commission Philippines' },
+  { name: 'RIOT IQ Online Assessment: IQ 122 (±4.9), November 2026' },
 ];
 
 export const affiliations = ['Pampanga Developers, member since 2014'];

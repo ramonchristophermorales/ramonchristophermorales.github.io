@@ -1,183 +1,217 @@
 ---
-import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import portrait from '../assets/img/portrait.png';
+import Sprite from './Sprite.astro';
 import { profile } from '../data/profile';
 import { points } from '../data/game';
 
 const sheet = [
-  { label: 'XP', value: `${profile.stats[0].value} yrs`, note: 'shipping production software' },
-  { label: 'Quests', value: profile.stats[1].value, note: 'featured client products' },
-  { label: 'Map', value: profile.stats[2].value, note: 'continents of clients' },
-  { label: 'Guild', value: 'Team lead', note: 'Scrum-trained, 3+ years' },
+  { label: 'Experience', value: `${profile.stats[0].value} years` },
+  { label: 'Team lead', value: '3+ years, Scrum-trained' },
+  { label: 'Clients in', value: 'Netherlands, Australia, US, Asia' },
+  { label: 'Based in', value: profile.location },
 ];
 ---
 
 <section class="start" id="top">
-  <div class="backdrop" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="arayat"></div>
+    <div class="hills"></div>
+  </div>
+
   <div class="container grid">
     <div class="copy">
-      <p class="status" data-reveal>
-        <span class="dot" aria-hidden="true"></span>
-        {profile.availability}
-      </p>
-      <p class="eyebrow" data-reveal style="--delay: 40ms">Player 1 · {profile.role}</p>
-      <h1 data-reveal style="--delay: 80ms">{profile.name}</h1>
-      <p class="lede" data-reveal style="--delay: 120ms">{profile.intro}</p>
-      <div class="ctas" data-reveal style="--delay: 160ms">
-        <a href="#quests" class="btn btn-primary press" data-collect="start">
-          <span class="pixel blink">Press start</span>
-          <span class="xp"><span class="todo">+{points.start}</span><span class="done">✓</span></span>
+      <h1>{profile.name}</h1>
+      <p class="role display">{profile.role}</p>
+      <p class="lede">{profile.intro}</p>
+      <nav class="menu panel" aria-label="Start menu">
+        <a href="#projects" class="is-first" data-collect="start">
+          <Icon name="cursor" size={24} class="cur" /> View projects
+          <span class="xp"><span class="todo">+{points.start}</span><span class="done"><Icon name="check" /></span></span>
         </a>
-        <a href="#boss" class="btn">Skip to the boss</a>
-      </div>
-      <p class="hint" data-reveal style="--delay: 200ms">
-        Every project you open, bug you squash and skill you unlock adds to your score. See how high you can go.
-      </p>
+        <a href="#experience"><Icon name="cursor" size={24} class="cur" /> Experience &amp; skills</a>
+        <a href="#contact"><Icon name="cursor" size={24} class="cur" /> Hire me</a>
+        <a href="#bughunt"><Icon name="cursor" size={24} class="cur" /> Play Bug Hunt</a>
+      </nav>
     </div>
 
-    <aside class="sheet" data-reveal style="--delay: 120ms" aria-label="Character sheet">
+    <aside class="sheet panel" aria-label="About me">
       <div class="sheet-top">
-        <div class="portrait">
-          <Image
-            src={portrait}
-            alt={`Illustrated portrait of ${profile.name}`}
-            widths={[200, 300, 400]}
-            sizes="160px"
-            loading="eager"
-            fetchpriority="high"
-            format="webp"
-          />
-        </div>
+        <div class="portrait"><Sprite name="portrait" scale={6} label={`Pixel portrait of ${profile.name}`} /></div>
         <div>
-          <p class="pixel tag">{profile.shortName}</p>
-          <p class="cls">Full-stack · Lv 10+</p>
-          <p class="loc"><Icon name="pin" size={14} /> {profile.location}</p>
+          <p class="who display">{profile.shortName}</p>
+          <p class="open">{profile.availability}</p>
           <div class="socials">
-            <a href={profile.links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" size={16} /></a>
-            <a href={profile.links.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" size={16} /></a>
+            <a class="icon-btn" href={profile.links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" size={24} /></a>
+            <a class="icon-btn" href={profile.links.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" size={24} /></a>
           </div>
         </div>
       </div>
-      <dl class="stats">
+      <dl>
         {
           sheet.map((s) => (
             <div>
-              <dt class="pixel">{s.label}</dt>
-              <dd>
-                <strong>{s.value}</strong>
-                <span>{s.note}</span>
-              </dd>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
             </div>
           ))
         }
       </dl>
     </aside>
   </div>
+
+  <div class="land" aria-hidden="true">
+    <div class="container props">
+      <Sprite name="house" scale={5} class="p-house" />
+      <Sprite name="tree" scale={6} class="p-tree1" />
+      <Sprite name="sign" scale={4} class="p-sign" />
+      <div class="walker">
+        <Sprite name="hero" scale={4} class="f1" />
+        <Sprite name="heroStep" scale={4} class="f2" />
+      </div>
+      <Sprite name="tree" scale={7} class="p-tree2" />
+    </div>
+  </div>
 </section>
 
 <style>
   .start {
     position: relative;
-    padding-block: clamp(48px, 8vw, 104px) clamp(56px, 8vw, 96px);
+    isolation: isolate;
+    padding-top: clamp(40px, 5.5vw, 80px);
+    background: var(--sky);
+    color: var(--on-sky);
     overflow: hidden;
   }
-  .backdrop {
+  .sky,
+  .sky > * {
     position: absolute;
+    image-rendering: pixelated;
+  }
+  .sky {
     inset: 0;
     z-index: -1;
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: radial-gradient(ellipse at 60% 30%, #000 30%, transparent 75%);
   }
+  .stars {
+    inset: 0;
+    display: none;
+    background: var(--art-stars) 0 0 / 512px auto;
+  }
+  :global(:root[data-theme='dark']) .stars {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .stars {
+      display: block;
+    }
+  }
+  .cloud {
+    width: 192px;
+    height: 48px;
+    background: var(--cloud);
+    -webkit-mask: var(--art-cloud) 0 0 / 100% 100%;
+    mask: var(--art-cloud) 0 0 / 100% 100%;
+    animation: drift 120s linear infinite;
+  }
+  .c1 {
+    top: 24px;
+    left: 58%;
+  }
+  .c2 {
+    top: 14px;
+    left: 4%;
+    width: 144px;
+    height: 36px;
+    animation-duration: 160s;
+  }
+  .c3 {
+    top: 38%;
+    left: 90%;
+    animation-duration: 140s;
+  }
+  @keyframes drift {
+    50% {
+      transform: translateX(-160px);
+    }
+  }
+  .arayat {
+    right: 50%;
+    bottom: 100px;
+    width: 1600px;
+    height: 448px;
+    transform: translateX(62%);
+    background: var(--mountain);
+    -webkit-mask: var(--art-arayat) 0 0 / 100% 100%;
+    mask: var(--art-arayat) 0 0 / 100% 100%;
+  }
+  .hills {
+    inset: auto 0 72px;
+    height: 144px;
+    background: var(--hills);
+    -webkit-mask: var(--art-hills) 0 0 / 960px 144px repeat-x;
+    mask: var(--art-hills) 0 0 / 960px 144px repeat-x;
+  }
+
   .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(32px, 6vw, 72px);
+    gap: clamp(32px, 5vw, 64px);
   }
   .copy {
     display: grid;
     justify-items: start;
     gap: 20px;
   }
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-    font-size: 0.8125rem;
-    color: var(--fg-muted);
-  }
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--good);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--good) 25%, transparent);
-  }
   h1 {
-    font-size: clamp(2.5rem, 6.4vw, 4.75rem);
+    font-size: clamp(3.5rem, 6.9vw, 5.5rem);
+    line-height: 0.82;
+  }
+  .role {
+    font-size: 1.625rem;
+    line-height: 1.15;
   }
   .lede {
-    max-width: 580px;
-    font-size: 1.125rem;
-    color: var(--fg-muted);
+    max-width: 80ch;
   }
-  .ctas {
+  .menu {
+    display: grid;
+    min-width: min(360px, calc(100% - 8px));
+    padding: 12px;
+  }
+  .menu a {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 8px;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 16px 4px 4px;
+    font-family: var(--font-display);
+    font-size: 1.641rem;
   }
-  .press {
-    height: 52px;
-    padding-inline: 22px;
-    gap: 14px;
+  .menu .xp {
+    margin-left: auto;
   }
-  .press .pixel {
-    font-size: 0.75rem;
+  .menu :global(.cur) {
+    visibility: hidden;
+    color: var(--bad);
   }
-  .press .xp {
-    color: #fbbf24;
-    border-color: rgb(251 191 36 / 0.4);
-    background: rgb(251 191 36 / 0.12);
+  .menu:not(:hover, :focus-within) .is-first :global(.cur),
+  .menu a:hover :global(.cur),
+  .menu a:focus-visible :global(.cur) {
+    visibility: visible;
+    animation: nudge 0.8s steps(2) infinite;
   }
-  .ctas > .btn:not(.press) {
-    height: 52px;
-  }
-  .blink {
-    animation: blink 1.2s steps(2, jump-none) infinite;
-  }
-  .press:hover .blink,
-  .press:global(.is-done) .blink {
-    animation: none;
-  }
-  @keyframes blink {
-    50% {
-      opacity: 0.35;
+  @keyframes nudge {
+    to {
+      transform: translateX(-8px);
     }
-  }
-  .hint {
-    font-size: 0.875rem;
-    color: var(--fg-subtle);
-    max-width: 460px;
   }
 
   .sheet {
-    position: relative;
-    display: grid;
-    gap: 20px;
     padding: 24px;
-    border-radius: var(--radius);
-    border: 2px solid var(--fg);
-    background: var(--bg-elev);
-    box-shadow: 8px 8px 0 var(--accent);
   }
   .sheet-top {
     display: flex;
@@ -186,85 +220,118 @@ const sheet = [
   }
   .portrait {
     flex: none;
-    width: 112px;
-    aspect-ratio: 1;
-    border-radius: 12px;
-    overflow: hidden;
-    background: linear-gradient(160deg, var(--accent-soft), var(--bg-muted));
-    border: 1px solid var(--border);
+    padding: 12px 12px 0;
+    background: #8ed4f5;
+    box-shadow: 0 0 0 var(--px) var(--edge);
+    margin: var(--px);
   }
-  .portrait :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
+  .who {
+    font-size: 2.25rem;
+    line-height: 1.1;
   }
-  .tag {
-    font-size: 1rem;
-  }
-  .cls {
-    margin-top: 8px;
-    font-weight: 600;
-    color: var(--accent-text);
-  }
-  .loc {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.875rem;
-    color: var(--fg-muted);
+  .open {
+    margin-top: 4px;
+    color: var(--good);
+    line-height: 1.35;
   }
   .socials {
     display: flex;
-    gap: 6px;
-    margin-top: 10px;
+    gap: 8px;
+    margin-top: 12px;
   }
-  .socials a {
+  dl {
     display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    color: var(--fg-muted);
+    gap: 10px;
+    margin: 20px 0 0;
   }
-  .socials a:hover {
-    color: var(--fg);
-    border-color: var(--border-strong);
-  }
-  .stats {
+  dl div {
     display: grid;
-    gap: 2px;
-    margin: 0;
-    border-top: 1px dashed var(--border-strong);
-    padding-top: 12px;
-  }
-  .stats div {
-    display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
-    align-items: baseline;
+    grid-template-columns: 104px minmax(0, 1fr);
     gap: 12px;
-    padding: 8px 0;
+    line-height: 1.4;
   }
   dt {
-    font-size: 0.5625rem;
-    color: var(--fg-subtle);
+    color: var(--fg-muted);
   }
   dd {
     margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 10px;
   }
-  dd strong {
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+
+  /* Grass strip with the things standing on it. */
+  .land {
+    position: relative;
+    height: 220px;
+    margin-top: 16px;
+    background: linear-gradient(var(--grass) 0 0) 0 100% / 100% 72px no-repeat;
   }
-  dd span {
-    font-size: 0.875rem;
-    color: var(--fg-muted);
+  .land::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 64px;
+    height: 8px;
+    background: var(--grass-line);
+  }
+  .props {
+    position: relative;
+    height: 100%;
+  }
+  .props > :global(*) {
+    position: absolute;
+    bottom: 64px;
+  }
+  :global(:root[data-theme='dark']) .props > :global(svg) {
+    filter: brightness(0.6);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .props > :global(svg) {
+      filter: brightness(0.6);
+    }
+  }
+  .props :global(.p-tree1) {
+    left: 0;
+  }
+  .props :global(.p-house) {
+    left: 116px;
+  }
+  .props :global(.p-sign) {
+    left: 292px;
+  }
+  .props :global(.p-tree2) {
+    right: 32px;
+  }
+  .walker {
+    left: 380px;
+    width: 64px;
+    height: 84px;
+    animation: patrol 24s linear infinite;
+  }
+  .walker > :global(svg) {
+    position: absolute;
+    inset: 0;
+  }
+  .walker > :global(.f1) {
+    animation: frame 0.4s steps(1) infinite;
+  }
+  .walker > :global(.f2) {
+    opacity: 0;
+    animation: frame 0.4s steps(1) -0.2s infinite;
+  }
+  @keyframes frame {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes patrol {
+    0%,
+    100% {
+      transform: none;
+    }
+    50% {
+      transform: translateX(min(480px, 40vw));
+    }
   }
 
   @media (max-width: 900px) {
@@ -273,12 +340,40 @@ const sheet = [
     }
     .sheet {
       max-width: 520px;
-      width: calc(100% - 8px);
+    }
+    .props :global(.p-tree2),
+    .props :global(.p-sign) {
+      display: none;
+    }
+    .walker {
+      left: 270px;
+    }
+    @keyframes patrol {
+      50% {
+        transform: translateX(calc(100vw - 370px));
+      }
     }
   }
   @media (max-width: 420px) {
-    .portrait {
-      width: 88px;
+    .sheet {
+      padding: 20px 16px;
+    }
+    .sheet-top {
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .props :global(.p-tree1) {
+      left: -24px;
+    }
+    .props :global(.p-house) {
+      left: 76px;
+    }
+    .walker {
+      left: 236px;
+    }
+    dl div {
+      grid-template-columns: 1fr;
+      gap: 0;
     }
   }
 </style>

@@ -90,7 +90,7 @@ raise(toasts);
 function toast(title: string, text: string) {
   const el = document.createElement('div');
   el.className = 'toast';
-  el.innerHTML = '<span class="toast-icon" aria-hidden="true">★</span><div><p class="toast-title"></p><p class="toast-text"></p></div>';
+  el.innerHTML = '<span class="toast-icon" aria-hidden="true"></span><div><p class="toast-title"></p><p class="toast-text"></p></div>';
   el.querySelector('.toast-title')!.textContent = title;
   el.querySelector('.toast-text')!.textContent = text;
   toasts.append(el);

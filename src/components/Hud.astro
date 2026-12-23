@@ -1,56 +1,49 @@
 ---
 import Icon from './Icon.astro';
+import Sprite from './Sprite.astro';
 import { achievements } from '../data/game';
 
+// `level` is the saved-score key, so it stays the same when a section is renamed.
 const levels = [
-  { href: '#quests', id: 'quests', label: 'Quests' },
-  { href: '#bughunt', id: 'bughunt', label: 'Bug Hunt' },
-  { href: '#career', id: 'career', label: 'Career' },
-  { href: '#reviews', id: 'reviews', label: 'Reviews' },
-  { href: '#boss', id: 'boss', label: 'Boss' },
+  { id: 'projects', level: 'quests', label: 'Projects' },
+  { id: 'bughunt', level: 'bughunt', label: 'Bug Hunt' },
+  { id: 'experience', level: 'career', label: 'Experience' },
+  { id: 'reviews', level: 'reviews', label: 'Reviews' },
+  { id: 'contact', level: 'boss', label: 'Hire me' },
 ];
 ---
 
 <header class="hud">
   <div class="container inner">
-    <a href="#top" class="brand" aria-label="Back to start">
-      <span class="mark pixel" aria-hidden="true">R</span>
-    </a>
+    <a href="#top" class="brand" aria-label="Back to top"><Sprite name="hero" scale={2} /></a>
 
     <div class="board">
-      <div class="stat">
-        <span class="label pixel">Score</span>
-        <span class="val pixel" data-score aria-live="off">000000</span>
-      </div>
-      <div class="stat rank">
-        <span class="label pixel">Rank</span>
-        <span class="val name" data-rank>Recruit</span>
-      </div>
+      <p class="stat"><span>Score</span> <b data-score aria-live="off">000000</b></p>
+      <p class="stat rank"><span>Rank</span> <b data-rank>Recruit</b></p>
     </div>
 
-    <nav aria-label="Levels" class="levels">
-      <ol>
+    <nav aria-label="Sections" class="levels">
+      <ul>
         {
-          levels.map((l, i) => (
+          levels.map((l) => (
             <li>
-              <a href={l.href} data-nav data-reached={`level:${l.id}`}>
-                <span class="n pixel">{i === levels.length - 1 ? '★' : i + 1}</span>
+              <a href={`#${l.id}`} data-nav data-reached={`level:${l.level}`}>
                 {l.label}
               </a>
             </li>
           ))
         }
-      </ol>
+      </ul>
     </nav>
 
     <div class="actions">
       <button class="trophies" type="button" data-open="achievements" aria-haspopup="dialog" aria-label="Achievements">
-        <Icon name="award" size={16} />
-        <span class="pixel" data-ach-count>0/{achievements.length}</span>
+        <Icon name="award" size={24} />
+        <span data-ach-count>0/{achievements.length}</span>
       </button>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">
-        <Icon name="sun" class="sun" />
-        <Icon name="moon" class="moon" />
+      <button class="theme" type="button" data-theme-toggle aria-label="Switch between day and night">
+        <Icon name="sun" size={24} class="sun" />
+        <Icon name="moon" size={24} class="moon" />
       </button>
     </div>
   </div>
@@ -58,26 +51,26 @@ const levels = [
   </div>
 </header>
 
-<dialog id="achievements" class="modal ach-modal" aria-labelledby="achievements-title">
+<dialog id="achievements" class="modal panel ach-modal" aria-labelledby="achievements-title">
   <header class="modal-head">
     <div>
-      <span class="eyebrow">Explored <span data-progress-text>0%</span></span>
       <h3 id="achievements-title">Achievements</h3>
+      <p><span data-progress-text>0%</span> of the page explored</p>
     </div>
     <form method="dialog">
-      <button class="close" aria-label="Close"><Icon name="x" /></button>
+      <button class="icon-btn" aria-label="Close"><Icon name="x" size={24} /></button>
     </form>
   </header>
   <ul class="ach-list">
     {
       achievements.map((a) => (
         <li data-ach={a.id}>
-          <span class="badge" aria-hidden="true">★</span>
+          <Sprite name="star" scale={3} />
           <div>
-            <p class="ach-name">{a.name}</p>
+            <p class="ach-name display">{a.name}</p>
             <p class="ach-desc">{a.desc}</p>
           </div>
-          <span class="ach-state pixel">
+          <span class="ach-state">
             <span class="locked">Locked</span>
             <span class="got">Unlocked</span>
           </span>
@@ -96,94 +89,62 @@ const levels = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in oklab, var(--bg) 82%, transparent);
-    backdrop-filter: saturate(1.6) blur(14px);
-    -webkit-backdrop-filter: saturate(1.6) blur(14px);
-    border-bottom: 1px solid var(--border);
+    background: var(--ink);
+    color: #fff3d6;
+    font-family: var(--font-display);
   }
   .inner {
     display: flex;
     align-items: center;
-    gap: 20px;
-    height: 64px;
+    gap: 24px;
+    height: 60px;
   }
-  .mark {
+  .brand {
     display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #4f46e5, #0891b2);
-    color: #fff;
-    font-size: 0.875rem;
-    box-shadow: 3px 3px 0 var(--fg);
+    place-items: end center;
+    width: 44px;
+    height: 44px;
+    background: #8ed4f5;
+    overflow: hidden;
   }
   .board {
     display: flex;
-    gap: 20px;
+    gap: 24px;
   }
   .stat {
-    display: grid;
-    gap: 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 1.375rem;
+    white-space: nowrap;
   }
-  .label {
-    font-size: 0.5rem;
-    color: var(--fg-subtle);
+  .stat span {
+    color: #b9aed6;
   }
-  .val {
-    font-size: 0.875rem;
-    line-height: 1;
-    color: var(--fg);
+  .stat b {
+    color: var(--gold);
     font-variant-numeric: tabular-nums;
-  }
-  .val.name {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    color: var(--accent-text);
   }
 
   .levels {
     margin-left: auto;
   }
-  .levels ol {
+  .levels ul {
     display: flex;
-    gap: 2px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
   .levels a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.875rem;
-    color: var(--fg-muted);
-    transition:
-      color 0.2s,
-      background-color 0.2s;
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: 1.375rem;
   }
-  .levels a:hover,
+  .levels a:hover {
+    color: var(--gold);
+  }
   .levels a:global(.is-active) {
-    color: var(--fg);
-    background: var(--bg-muted);
-  }
-  .n {
-    display: grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 4px;
-    font-size: 0.5rem;
-    border: 1px solid var(--border-strong);
-    color: var(--fg-subtle);
-  }
-  .levels a:global(.is-done) .n {
-    background: var(--good);
-    border-color: var(--good);
-    color: #fff;
+    background: var(--gold);
+    color: var(--ink);
   }
 
   .actions {
@@ -191,107 +152,82 @@ const levels = [
     align-items: center;
     gap: 8px;
   }
-  .trophies {
+  .trophies,
+  .theme {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    height: 40px;
-    padding-inline: 12px;
-    border-radius: 999px;
-    border: 1px solid color-mix(in oklab, var(--gold) 40%, var(--border));
-    background: color-mix(in oklab, var(--gold) 10%, var(--bg-elev));
+    min-width: 44px;
+    height: 44px;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    font-size: 1.375rem;
+  }
+  .trophies {
     color: var(--gold);
   }
-  .trophies .pixel {
-    font-size: 0.5625rem;
+  .trophies:hover,
+  .theme:hover {
+    background: #3a2f56;
   }
-  .icon-btn {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-    color: var(--fg-muted);
-  }
-  .icon-btn:hover {
-    color: var(--fg);
-    border-color: var(--border-strong);
-  }
-  .icon-btn :global(.moon) {
+  .theme :global(.moon),
+  :global([data-theme='dark']) .theme :global(.sun) {
     display: none;
   }
-  :global([data-theme='dark']) .icon-btn :global(.sun) {
-    display: none;
-  }
-  :global([data-theme='dark']) .icon-btn :global(.moon) {
+  :global([data-theme='dark']) .theme :global(.moon) {
     display: block;
   }
   @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .icon-btn :global(.sun) {
+    :global(:root:not([data-theme='light'])) .theme :global(.sun) {
       display: none;
     }
-    :global(:root:not([data-theme='light'])) .icon-btn :global(.moon) {
+    :global(:root:not([data-theme='light'])) .theme :global(.moon) {
       display: block;
     }
   }
 
+  /* Fills in 16px blocks as more of the page is explored. */
   .meter {
     --p: 0%;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2)) no-repeat 0 0 / var(--p) 100%;
-    transition: background-size 0.6s var(--ease);
+    height: 8px;
+    background: linear-gradient(var(--gold) 0 0) 0 0 / var(--p) 100% no-repeat #3a2f56;
+    -webkit-mask: linear-gradient(90deg, #000 12px, transparent 0) 0 0 / 16px 4px repeat-x;
+    mask: linear-gradient(90deg, #000 12px, transparent 0) 0 0 / 16px 4px repeat-x;
+    transition: background-size 0.4s steps(6);
   }
 
   /* Achievements dialog */
   .ach-modal {
-    width: min(560px, calc(100% - 32px));
+    width: min(600px, calc(100% - 32px));
+  }
+  .modal-head p {
+    color: var(--fg-muted);
   }
   .ach-list {
-    display: grid;
-    gap: 8px;
-    padding: 16px 24px;
+    padding: 12px 24px;
   }
   .ach-list li {
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 14px;
-    padding: 12px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    opacity: 0.6;
+    gap: 16px;
+    padding: 10px 0;
   }
-  .ach-list li:global(.is-unlocked) {
-    opacity: 1;
-    border-color: color-mix(in oklab, var(--gold) 45%, var(--border));
-    background: color-mix(in oklab, var(--gold) 7%, transparent);
-  }
-  .badge {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background: var(--bg-muted);
-    color: var(--fg-subtle);
-    font-size: 1.125rem;
-  }
-  li:global(.is-unlocked) .badge {
-    background: #fbbf24;
-    color: #09090b;
+  .ach-list li:not(:global(.is-unlocked)) > :global(svg) {
+    filter: brightness(0);
+    opacity: 0.3;
   }
   .ach-name {
-    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.3;
   }
-  .ach-desc {
-    font-size: 0.875rem;
-    color: var(--fg-muted);
-  }
+  .ach-desc,
   .ach-state {
-    font-size: 0.5rem;
-    color: var(--fg-subtle);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--fg-muted);
   }
   .ach-state .got,
   li:global(.is-unlocked) .ach-state .locked {
@@ -299,15 +235,16 @@ const levels = [
   }
   li:global(.is-unlocked) .ach-state .got {
     display: inline;
-    color: var(--gold);
+    color: var(--good);
   }
   .ach-foot {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 16px 24px 24px;
-    font-size: 0.875rem;
+    padding: 8px 24px 24px;
+    font-size: 0.9375rem;
     color: var(--fg-muted);
   }
 
@@ -319,22 +256,12 @@ const levels = [
       margin-left: auto;
     }
   }
-  @media (max-width: 480px) {
+  @media (max-width: 560px) {
     .inner {
-      gap: 14px;
+      gap: 12px;
     }
     .rank {
       display: none;
-    }
-    .ach-state {
-      display: none;
-    }
-    .ach-list li {
-      grid-template-columns: 40px minmax(0, 1fr);
-    }
-    .ach-foot {
-      flex-direction: column;
-      align-items: flex-start;
     }
   }
 </style>

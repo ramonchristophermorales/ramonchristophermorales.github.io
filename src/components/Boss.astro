@@ -1,59 +1,65 @@
 ---
 import Icon from './Icon.astro';
+import Sprite from './Sprite.astro';
 import { profile } from '../data/profile';
 import { points, achievements } from '../data/game';
 
 const year = new Date().getFullYear();
 ---
 
-<section class="section" id="boss" data-level="boss" aria-labelledby="boss-title">
-  <div class="container">
-    <div class="panel" data-reveal>
-      <span class="eyebrow"><span class="num">Final level</span> Boss fight</span>
-      <h2 id="boss-title">Beat the boss: <span class="grad">hire me.</span></h2>
+<section class="zone" id="contact" data-level="boss" aria-labelledby="boss-title">
+  <div class="container grid">
+    <div class="copy">
+      <h2 id="boss-title">Hire me</h2>
       <p>
-        I’m available for freelance work and remote roles. Tell me what you’re building and where you need help. Reaching
-        out is worth +{points.contact}.
+        I’m available for freelance work and remote roles. Tell me what you’re building and where you need help. Getting
+        in touch opens the chest, worth +{points.contact}.
       </p>
 
-      <dl class="result">
-        <div>
-          <dt class="pixel">Your score</dt>
-          <dd class="pixel" data-score>000000</dd>
-        </div>
-        <div>
-          <dt class="pixel">Rank</dt>
-          <dd data-rank>Recruit</dd>
-        </div>
-        <div>
-          <dt class="pixel">Achievements</dt>
-          <dd><button type="button" class="ach-link" data-open="achievements"><span data-ach-count>0/{achievements.length}</span></button></dd>
-        </div>
-      </dl>
-
       <div class="actions">
-        <a class="btn btn-primary big" href={`mailto:${profile.email}`} data-collect="contact">
-          <Icon name="mail" />
+        <a class="btn btn-primary" href={`mailto:${profile.email}`} data-collect="contact">
+          <Icon name="mail" size={24} />
           {profile.email}
         </a>
-        <button class="btn copy" type="button" data-copy={profile.email} data-collect="contact">
-          <span class="when-idle"><Icon name="copy" /> Copy email</span>
-          <span class="when-done"><Icon name="check" /> Copied</span>
+        <button class="btn copy-btn" type="button" data-copy={profile.email} data-collect="contact">
+          <span class="when-idle"><Icon name="copy" size={24} /> Copy email</span>
+          <span class="when-done"><Icon name="check" size={24} /> Copied</span>
         </button>
       </div>
 
       <ul class="links">
         <li>
           <a href={profile.links.linkedin} target="_blank" rel="noopener" data-collect="contact"
-            ><Icon name="linkedin" /> LinkedIn <Icon name="arrow-up-right" size={14} /></a
+            ><Icon name="linkedin" size={24} /> LinkedIn</a
           >
         </li>
         <li>
           <a href={profile.links.github} target="_blank" rel="noopener" data-collect="contact"
-            ><Icon name="github" /> GitHub <Icon name="arrow-up-right" size={14} /></a
+            ><Icon name="github" size={24} /> GitHub</a
           >
         </li>
       </ul>
+    </div>
+
+    <div class="vault">
+      <div class="chest" data-reached="contact">
+        <Sprite name="chest" scale={12} class="shut" />
+        <Sprite name="chestOpen" scale={12} class="opened" />
+      </div>
+      <dl class="result">
+        <div>
+          <dt>Your score</dt>
+          <dd data-score>000000</dd>
+        </div>
+        <div>
+          <dt>Rank</dt>
+          <dd data-rank>Recruit</dd>
+        </div>
+        <div>
+          <dt>Achievements</dt>
+          <dd><button type="button" class="ach-link" data-open="achievements"><span data-ach-count>0/{achievements.length}</span></button></dd>
+        </div>
+      </dl>
     </div>
   </div>
 </section>
@@ -61,80 +67,35 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container inner">
     <p>© {year} {profile.name}</p>
-    <p class="pixel">Game over? <a href="#top">Continue ↑</a></p>
+    <p><a href="#top">Back to the surface</a></p>
   </div>
 </footer>
 
 <style>
-  /* Always-dark panel: tokens are swapped locally so it looks the same in both themes. */
-  .panel {
-    --fg: #fafafa;
-    --fg-muted: #a1a1aa;
-    --fg-subtle: #71717a;
-    --accent: #818cf8;
-    --accent-2: #22d3ee;
-    --accent-text: #a5b4fc;
-    --gold: #fbbf24;
-    position: relative;
+  .zone {
+    --above: var(--tavern);
+    --ground: var(--vault);
+    --tile: var(--art-stone);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+  }
+  .copy {
     display: grid;
     justify-items: start;
-    gap: 22px;
-    padding: clamp(28px, 6vw, 64px);
-    border-radius: 24px;
-    background:
-      radial-gradient(ellipse at 100% 0%, rgb(34 211 238 / 0.16), transparent 55%),
-      radial-gradient(ellipse at 0% 100%, rgb(129 140 248 / 0.2), transparent 55%),
-      #09090b;
-    color: var(--fg);
-    border: 2px solid #09090b;
-    box-shadow: 8px 8px 0 #fbbf24;
-    overflow: hidden;
+    gap: 24px;
   }
-  h2 {
-    font-size: clamp(2.125rem, 5vw, 3.5rem);
-  }
-  .panel > p {
-    max-width: 600px;
-    font-size: 1.0625rem;
-    color: var(--fg-muted);
-  }
-  .result {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 0;
-  }
-  .result div {
-    display: grid;
-    gap: 8px;
-    min-width: 150px;
-    padding: 14px 18px;
-    border-radius: 12px;
-    border: 1px solid #2e2e35;
-    background: rgb(255 255 255 / 0.03);
-  }
-  dt {
-    font-size: 0.5rem;
-    color: var(--fg-subtle);
-  }
-  dd {
-    margin: 0;
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--accent-text);
-  }
-  dd.pixel {
-    font-size: 1rem;
+  .copy h2 {
+    font-size: clamp(4.5rem, 11vw, 8rem);
+    line-height: 0.8;
     color: var(--gold);
   }
-  .ach-link {
-    padding: 0;
-    border: 0;
-    background: none;
-    font-weight: 600;
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .copy > p {
+    max-width: 72ch;
+    font-size: 1.1875rem;
   }
   .actions {
     display: flex;
@@ -142,59 +103,102 @@ const year = new Date().getFullYear();
     gap: 12px;
   }
   .btn {
-    --bg-elev: #161619;
-    --bg-muted: #1f1f24;
-    --border-strong: #2e2e35;
-    color: var(--fg);
+    --edge: #fff3d6;
   }
   .btn-primary {
-    background: #fafafa;
-    color: #09090b;
-    border-color: #fafafa;
+    overflow-wrap: anywhere;
   }
-  .btn-primary:hover {
-    background: #fafafa;
-    border-color: #fafafa;
-  }
-  .big {
-    height: 52px;
-    padding-inline: 22px;
-  }
-  .copy {
-    height: 52px;
-  }
-  .copy .when-done,
-  .copy:global(.is-copied) .when-idle {
+  .copy-btn .when-done,
+  .copy-btn:global(.is-copied) .when-idle {
     display: none;
   }
-  .copy:global(.is-copied) .when-done {
+  .copy-btn:global(.is-copied) .when-done {
     display: inline-flex;
   }
-  .copy span {
+  .btn span {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 12px 28px;
   }
   .links a {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    color: var(--fg-muted);
-    font-weight: 500;
+    gap: 10px;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
   .links a:hover {
-    color: var(--fg);
+    color: var(--gold);
   }
 
+  .vault {
+    display: grid;
+    justify-items: center;
+    gap: 32px;
+  }
+  .chest {
+    padding-inline: 24px;
+    box-shadow: 0 12px 0 #3b3050;
+  }
+  .chest :global(svg) {
+    max-width: 100%;
+    height: auto;
+  }
+  .chest:not(:global(.is-done)) :global(.opened),
+  .chest:global(.is-done) :global(.shut) {
+    display: none;
+  }
+  .result {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 32px;
+    margin: 0;
+  }
+  dt {
+    color: var(--on-zone-muted);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    color: var(--gold);
+  }
+  .ach-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* The bottom of the world is lava. */
   .footer {
-    padding-block: 32px 48px;
-    font-size: 0.875rem;
-    color: var(--fg-subtle);
+    position: relative;
+    padding-block: 72px 24px;
+    background: #a32638;
+    color: #fff;
+  }
+  .footer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 48px;
+    background: var(--art-lava) 0 0 / 96px 48px repeat-x var(--vault);
+    image-rendering: pixelated;
+    animation: flow 3.2s steps(16) infinite;
+  }
+  @keyframes flow {
+    to {
+      background-position-x: 96px;
+    }
   }
   .footer .inner {
     display: flex;
@@ -202,18 +206,13 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     gap: 12px;
   }
-  .footer .pixel {
-    font-size: 0.5625rem;
-    line-height: 2;
-  }
   .footer a {
-    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
-  @media (max-width: 520px) {
-    .big {
-      white-space: normal;
-      height: auto;
-      min-height: 52px;
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

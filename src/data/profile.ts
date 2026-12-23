@@ -271,6 +271,12 @@ export const skills = [
   },
 ];
 
+// Shown first; everything else in `skills` sits behind "Show the other skills".
+export const coreSkills = [
+  'Laravel', 'PHP', 'Vue.js', 'React', 'Next.js', 'TypeScript', 'WordPress', 'WooCommerce',
+  'REST', 'WebSockets', 'PostgreSQL', 'MySQL', 'Docker', 'LLM APIs (Claude)', 'AI agents',
+];
+
 export const certifications: { name: string; url?: string }[] = [
   {
     name: 'Claude Code 101, Claude Academy (Anthropic), December 2026',
@@ -279,7 +285,6 @@ export const certifications: { name: string; url?: string }[] = [
   { name: 'Certified ScrumMaster® (CSM®), Scrum Alliance, held 2018 — 2021' },
   { name: 'Certified Scrum Product Owner® (CSPO®), Scrum Alliance, held 2019 — 2021' },
   { name: 'Professional Civil Service Eligibility, Civil Service Commission Philippines' },
-  { name: 'RIOT IQ Online Assessment: IQ 122 (±4.9), November 2026' },
 ];
 
 export const affiliations = ['Pampanga Developers, member since 2014'];

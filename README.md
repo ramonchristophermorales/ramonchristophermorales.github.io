@@ -18,7 +18,8 @@ All content lives in [`src/data/profile.ts`](src/data/profile.ts): intro, projec
 
 - **Add a project:** drop screenshots in `src/assets/projects/`, import them at the top of `profile.ts`, and add an entry to `projects`. Every project is a quest card.
 - **Scoring:** points, achievements and ranks live in [`src/data/game.ts`](src/data/game.ts).
-- **Portrait:** `src/assets/img/portrait.png` (transparent background). The social preview card is `src/assets/img/og.jpg` (1200×630).
+- **Pixel art:** the portrait, scenery and icons are drawn as text in `src/data/sprites.ts`. The social preview card is `src/assets/img/og.jpg` (1200×630).
+- **Main skills:** the 15 skills shown first are `coreSkills` in `src/data/profile.ts`; the rest sit behind "Show other skills".
 
 ## Structure
 

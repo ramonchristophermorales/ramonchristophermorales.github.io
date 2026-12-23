@@ -32,20 +32,6 @@ const navObserver = new IntersectionObserver(
 );
 sections.forEach((s) => navObserver.observe(s));
 
-// Reveal on scroll.
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-visible');
-        revealObserver.unobserve(e.target);
-      }
-    }
-  },
-  { rootMargin: '0px 0px -8% 0px' },
-);
-document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
-
 // Dialogs (projects, achievements).
 document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((btn) => {
   btn.addEventListener('click', () => {

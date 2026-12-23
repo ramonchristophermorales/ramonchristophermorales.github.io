@@ -1,0 +1,26 @@
+---
+// Draws a sprite from src/data/sprites.ts. `scale` is the size of one pixel in px.
+import { sprites, palette, paths, size, type SpriteName } from '../data/sprites';
+
+interface Props {
+  name: SpriteName;
+  scale?: number;
+  class?: string;
+  label?: string;
+}
+const { name, scale = 4, class: className, label } = Astro.props;
+const rows = sprites[name];
+const { w, h } = size(rows);
+---
+
+<svg
+  class={className}
+  width={w * scale}
+  height={h * scale}
+  viewBox={`0 0 ${w} ${h}`}
+  shape-rendering="crispEdges"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  >{paths(rows).map(([c, d]) => <path fill={palette[c]} d={d} />)}</svg
+>

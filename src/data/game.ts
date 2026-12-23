@@ -11,14 +11,14 @@ export const points = {
 } as const;
 
 export const achievements = [
-  { id: 'start', name: 'Player 1 ready', desc: 'Press start' },
+  { id: 'start', name: 'Player 1 ready', desc: 'Start from the title menu' },
   { id: 'quest', name: 'First quest', desc: 'Open a project' },
-  { id: 'quests', name: 'Quest log complete', desc: 'Open every project' },
+  { id: 'quests', name: 'Every quest read', desc: 'Open every project' },
   { id: 'bugs', name: 'Bug squasher', desc: 'Score 250+ in Bug Hunt' },
   { id: 'bugs2', name: 'Zero bugs in prod', desc: 'Score 600+ in Bug Hunt' },
-  { id: 'career', name: 'Career mode', desc: 'Inspect every career stage' },
+  { id: 'career', name: 'Career mode', desc: 'Open every job' },
   { id: 'skills', name: 'Skill tree maxed', desc: 'Unlock every skill' },
-  { id: 'explorer', name: 'Explorer', desc: 'Reach every level' },
+  { id: 'explorer', name: 'Explorer', desc: 'Visit every section' },
   { id: 'hire', name: 'Final boss', desc: 'Get in touch' },
 ] as const;
 

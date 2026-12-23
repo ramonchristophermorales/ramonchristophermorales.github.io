@@ -75,7 +75,18 @@ import { points, slug } from '../data/game';
           <ul>
             {certifications.map((c) => (
               <li class="cert">
-                <Icon name="award" size={14} /> {c}
+                <Icon name="award" size={14} />
+                <span>
+                  {c.name}
+                  {c.url && (
+                    <>
+                      {' · '}
+                      <a href={c.url} target="_blank" rel="noopener">
+                        Verify badge
+                      </a>
+                    </>
+                  )}
+                </span>
               </li>
             ))}
             {education.map((e) => (
@@ -258,6 +269,11 @@ import { points, slug } from '../data/game';
     gap: 8px;
     font-size: 0.9375rem;
     color: var(--fg-muted);
+  }
+  .cert a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .cert :global(svg) {
     flex: none;

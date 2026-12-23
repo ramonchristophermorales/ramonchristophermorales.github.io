@@ -22,15 +22,15 @@ import io1 from '../assets/projects/io-one.png';
 export const profile = {
   name: 'Ramon Christopher Morales',
   shortName: 'Ramon',
-  role: 'Senior Full-Stack Web Developer',
+  role: 'Senior Full-Stack Developer · AI Integration & Automation · Team Lead',
   location: 'Angeles City, Philippines',
   availability: 'Open to freelance & remote roles',
   headline: 'I build reliable web platforms that teams and customers depend on.',
   intro:
-    'Full-stack developer with 10+ years building and maintaining production web applications for clients in the Netherlands, Australia, the United States and Asia. Laravel, Vue.js, React, TypeScript and WordPress, from greenfield builds to high-traffic platforms serving over a million monthly views.',
+    'Full-stack developer with 10+ years of building production web applications for clients in the Netherlands, Australia, the United States and Asia. Now focused on bringing LLMs, AI agents and workflow automation into real products, backed by deep experience in the APIs, real-time systems and data integrations they depend on.',
   about: [
-    'Certified ScrumMaster and Scrum Product Owner with 3+ years leading a development team, credited by stakeholders with fewer reopened tickets and bug-free release months.',
-    'Currently expanding into AI automation and LLM integration to build smarter workflows into the products I deliver.',
+    "Completed Anthropic's Claude Code 101 course in December 2026.",
+    'Scrum-trained team lead with 3+ years leading a development team.',
   ],
   email: 'ramon@moralesprojects.com',
   links: {
@@ -181,12 +181,10 @@ export const experience = [
     place: 'Remote · part-time client work since 2017',
     date: 'Mar 2022 — Present',
     highlights: [
-      'Lead full-stack development for clients in the Netherlands and beyond, owning backend, frontend and integrations end to end.',
-      'Built the R-Go Tools PIM from scratch (Oct 2024 — Oct 2026): a Laravel and Vue.js portal giving partners self-service access to product images, certificates and specifications, with SOAP integration and XML/Excel exports.',
-      'Build and maintain KeysTest for the Keys Foundation (NL) with Laravel, React and Vue.js: assessment engine, real-time coach interactions over WebSockets, and personalised PDF reports.',
-      'Pioneered the Nespresso Philippines online store (Aug 2017 — May 2022), customising WordPress and WooCommerce and integrating warehouse APIs for real-time inventory and next-day delivery.',
-      'Resolve conflicting stakeholder requirements by proposing alternative solutions that balance cost, scope and timeline.',
-      'Deliver technical documentation and user training with every project.',
+      'Built the R-Go Tools PIM (Netherlands) from scratch as sole full-stack developer: a Laravel and Vue.js portal giving partners self-service access to product images, certificates and specifications, with SOAP integration and XML/Excel exports.',
+      'Build and maintain KeysTest for the Keys Foundation (Netherlands) in Laravel, React and Vue.js: assessment engine, real-time coach interactions over WebSockets and personalised PDF reports.',
+      'Pioneered the Nespresso Philippines online store (2017 — 2022) on WooCommerce, integrating warehouse APIs for real-time inventory and next-day delivery.',
+      'Own backend, frontend and integrations end to end, and deliver technical documentation and user training with every project.',
     ],
     skills: ['Laravel', 'Vue.js', 'React', 'TypeScript', 'WordPress'],
   },
@@ -196,11 +194,9 @@ export const experience = [
     place: 'Clark, Philippines',
     date: 'Sep 2020 — Mar 2022',
     highlights: [
-      'Led development and maintenance of client web applications, setting team standards for tooling and code quality.',
+      'Led development of client web applications and set team standards for tooling and code quality.',
       'Owned the frontend of the Brookz Kennisbank, the knowledge centre of a Dutch SME acquisition platform.',
-      'Converted PSD and design files into responsive, pixel-accurate interfaces and animations, enforcing CSS BEM conventions.',
-      'Conducted technical interviews to assess and hire developers.',
-      'Reported progress, risks and technical issues clearly to clients and management.',
+      'Conducted technical interviews to hire developers, and reported progress and risks to clients and management.',
     ],
     skills: ['Laravel', 'Vue.js', 'CSS / BEM', 'Technical interviewing'],
   },
@@ -210,13 +206,11 @@ export const experience = [
     place: 'Angeles City, Philippines',
     date: 'Jan 2016 — Sep 2020',
     highlights: [
-      'Promoted from Software Engineer to Senior Software Engineer, then to Scrum Master and Development Team Lead within one year.',
+      'Promoted from Software Engineer to Senior, then to Scrum Master and Team Lead, within one year.',
       "Led development of Reward Centre, Solterbeck's incentive-management platform, through its acquisition by Blackhawk Network.",
       'Introduced process improvements that reduced reopened tickets and achieved release months with zero reported bugs, per Blackhawk Network APAC leadership.',
-      'Built task coordination, workflow automation and performance tracking for the Universal Property Systems workflow portal (Laravel, Vue.js).',
-      'Delivered custom modules and performance optimisations for Wise Bread, a personal-finance site with 1M+ monthly views.',
-      'Maintained web applications for the iWon Data Systems account (Mar — Sep 2020), keeping HTML, CSS and shared JavaScript consistent across applications.',
-      'Spearheaded official project documentation and maintenance through project handover.',
+      "Built workflow automation, task coordination and performance tracking for Universal Property Systems' portal (Laravel, Vue.js).",
+      'Delivered custom modules and performance optimisations for Wise Bread, a US personal-finance site with 1M+ monthly views.',
     ],
     skills: ['Scrum', 'Laravel', 'Vue.js', 'PHP', 'JavaScript'],
   },
@@ -226,9 +220,10 @@ export const experience = [
     place: 'City of San Fernando, Philippines',
     date: 'Nov 2014 — Sep 2015',
     highlights: [
-      'Promoted from Junior PHP Developer to Senior Web Developer within five months for leadership and delivery.',
+      'Promoted from Junior PHP Developer to Senior Web Developer within five months.',
       'Led the team building a restaurant reservation platform with payments, an embeddable widget and a RESTful API.',
-      'Rebuilt Earlybird (Denmark) as a faster, mobile-friendly fine-dining app, and built the InsightOut MVP for indoor climate and energy analytics.',
+      'Rebuilt Earlybird (Denmark) as a faster, mobile-friendly fine-dining app.',
+      'Built the InsightOut MVP, an IoT analytics platform for indoor climate and energy use (Laravel, CouchDB).',
     ],
     skills: ['PHP', 'Laravel', 'REST API'],
   },
@@ -238,9 +233,7 @@ export const experience = [
     place: 'Basa Air Base Campus',
     date: 'Jun 2013 — Mar 2015',
     highlights: [
-      'Proposed and won approval for centralised computerisation of the school; served on the research and development committee.',
-      'Lead researcher for ICT systems, including Airline Management and Avionics.',
-      'Trained, coached and coordinated students in school events and competitions.',
+      'Lead researcher for ICT systems; proposed and won approval for centralised computerisation of the school.',
     ],
     skills: ['Teaching', 'Research'],
   },
@@ -249,47 +242,46 @@ export const experience = [
     position: 'System Support Staff',
     place: 'Tarlac, Philippines',
     date: 'Apr 2012 — Nov 2012',
-    highlights: [
-      'Cut network and system downtime by 50% and lifted employee productivity by 5%.',
-      'Reduced the cost of new device installations by 20% through better vendor and equipment selection.',
-    ],
+    highlights: ['Cut network and system downtime by 50% and the cost of new device installations by 20%.'],
     skills: ['Networking', 'IT support'],
   },
 ];
 
 export const skills = [
+  {
+    title: 'AI & Automation',
+    items: ['Claude Code', 'LLM APIs (Claude)', 'Prompt engineering', 'AI agents', 'Tool use', 'Workflow automation'],
+  },
   { title: 'Languages', items: ['PHP', 'TypeScript', 'JavaScript', 'SQL', 'HTML5', 'CSS3', 'SASS', 'LESS'] },
   {
-    title: 'Frameworks & Platforms',
-    items: ['Laravel', 'Next.js', 'React.js', 'Vue.js', 'Node.js', 'WordPress', 'WooCommerce', 'CodeIgniter', 'Electron', 'jQuery'],
-  },
-  { title: 'Databases & ORMs', items: ['PostgreSQL', 'Supabase', 'MySQL', 'SQLite', 'MongoDB', 'Redis', 'CouchDB', 'Prisma', 'Drizzle ORM'] },
-  {
-    title: 'Integrations',
-    items: ['REST APIs', 'SOAP APIs', 'WebSockets', 'Warehouse (WMS) APIs', 'PDF generation', 'XML & Excel exports'],
+    title: 'Frameworks',
+    items: ['Laravel', 'Next.js', 'React', 'Vue.js', 'Node.js', 'WordPress', 'WooCommerce', 'CodeIgniter', 'Electron', 'jQuery'],
   },
   {
-    title: 'Engineering practices',
-    items: ['OOP', 'SOLID', 'MVC', 'TDD', 'BDD', 'CI/CD', 'Code review', 'QA testing', 'Responsive design', 'BEM', 'SEO'],
+    title: 'APIs & Data',
+    items: ['REST', 'SOAP', 'WebSockets', 'PostgreSQL', 'Supabase', 'MySQL', 'SQLite', 'MongoDB', 'Redis', 'CouchDB', 'Prisma', 'Drizzle ORM'],
   },
-  { title: 'DevOps & Tools', items: ['Git', 'Docker', 'DigitalOcean', 'Ubuntu Linux', 'Jira', 'ClickUp'] },
   {
-    title: 'Leadership & Delivery',
-    items: ['Scrum Master', 'Product Owner', 'Agile', 'Extreme Programming', 'Team management', 'Project management', 'Technical interviewing'],
+    title: 'Engineering & DevOps',
+    items: ['Git', 'Docker', 'CI/CD', 'TDD', 'BDD', 'SOLID', 'Code review', 'DigitalOcean', 'Ubuntu Linux'],
   },
-  { title: 'Learning now: AI automation', items: ['LLM APIs (Claude)', 'Prompt engineering', 'AI agents & tool use', 'Workflow automation'] },
-  { title: 'Personal projects', items: ['Astro'] },
+  {
+    title: 'Leadership',
+    items: ['Scrum', 'Agile', 'Product ownership', 'Team leadership', 'Technical interviewing', 'Jira', 'ClickUp'],
+  },
 ];
 
-export const certifications = [
-  'Certified ScrumMaster® (CSM®), Scrum Alliance',
-  'Certified Scrum Product Owner® (CSPO®), Scrum Alliance',
-  'Professional Civil Service Eligibility, Civil Service Commission Philippines',
-  'Leadership Training',
-  'RIOT IQ Online Assessment: IQ 122 (±4.9), November 2026',
+export const certifications: { name: string; url?: string }[] = [
+  {
+    name: 'Claude Code 101, Claude Academy (Anthropic), December 2026',
+    url: 'https://academy.claude.com/verify/e26ef2582b09d47138875ed4795e816a',
+  },
+  { name: 'Certified ScrumMaster® (CSM®), Scrum Alliance, held 2018 — 2021' },
+  { name: 'Certified Scrum Product Owner® (CSPO®), Scrum Alliance, held 2019 — 2021' },
+  { name: 'Professional Civil Service Eligibility, Civil Service Commission Philippines' },
 ];
 
-export const affiliations = ['Scrum Alliance, member since 2018', 'Pampanga Developers, member since 2014'];
+export const affiliations = ['Pampanga Developers, member since 2014'];
 
 export const education = [
   {

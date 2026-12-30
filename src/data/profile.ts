@@ -150,9 +150,8 @@ export const projects: Project[] = [
     technologies: ['PHP', 'JavaScript', 'REST API', 'CSS'],
     images: [ws1],
     summary:
-      'A personal-finance community with more than a million monthly views that needed continuous monitoring and improvement for its editors and readers.',
+      'A personal-finance community that needed continuous monitoring and improvement for its editors and readers.',
     role: 'Delivered custom modules and performance optimisations.',
-    result: 'Served an audience of 1M+ monthly views.',
   },
   {
     slug: 'earlybird',
@@ -190,6 +189,7 @@ export const experience = [
     highlights: [
       'R-Go Tools PIM (Netherlands): built a product information portal from scratch as sole full-stack developer. Partners can find and download product images, certificates and specifications themselves.',
       'KeysTest (Keys Foundation, Netherlands): build and maintain a personality and development platform, including its assessment engine, real-time coach interactions over WebSockets and personalised PDF reports.',
+      'Wise Bread (US, Jul 2016 – May 2017): delivered custom modules and performance optimisations for a personal-finance site.',
       'Own backend, frontend and integrations end to end, and deliver technical documentation and user training with every project.',
     ],
     skills: ['Laravel', 'Vue.js', 'React', 'SOAP APIs', 'WebSockets'],
@@ -227,7 +227,6 @@ export const experience = [
       'Led development of Reward Centre, Solterbeck’s sales-incentive and employee-recognition platform, through its acquisition by Blackhawk Network.',
       'Introduced process improvements that reduced reopened tickets and achieved release months with zero reported bugs, per Blackhawk Network APAC leadership.',
       'Built task management, workflow automation and performance tracking in Laravel and Vue.js for Universal Property Systems, connecting offshore assistants with Australian real-estate clients.',
-      'Delivered custom modules and performance optimisations for Wise Bread, a US personal-finance site with 1M+ monthly views.',
     ],
     skills: ['Scrum', 'Laravel', 'Vue.js', 'PHP', 'JavaScript'],
   },

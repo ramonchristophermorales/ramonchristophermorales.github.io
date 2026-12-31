@@ -93,7 +93,7 @@ export const projects: Project[] = [
     slug: 'nespresso',
     name: 'Nespresso Philippines',
     category: 'E-commerce',
-    date: 'Jul 2016 — May 2022',
+    date: 'Aug 2017 — May 2022',
     url: 'https://www.nespresso.ph/',
     technologies: ['WordPress', 'WooCommerce', 'REST API', 'Warehouse (WMS) API'],
     images: [nes1, nes2, nes3],
